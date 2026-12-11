@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;display:grid;place-items:center;
+font-family:Georgia,serif;color:#fff;text-align:center;
+background:radial-gradient(circle at top,#20734e,#062b20 72%)}
+.card{position:relative;z-index:2;width:min(92%,470px);padding:30px 22px;
+border:2px solid #e8c66c;border-radius:25px;background:#002719d9;
+box-shadow:0 0 35px #e8c66c55}
+h1{font-size:clamp(2rem,8vw,2.8rem);color:#ffdf8a;text-shadow:0 0 18px #ffd978;
+animation:glow 2s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 30px #fff1a5}}
+.tree{font-size:100px;animation:sway 3s ease-in-out infinite;filter:drop-shadow(0 0 14px #b7ff9c)}
+@keyframes sway{50%{transform:rotate(4deg) scale(1.04)}}
+.name{color:#ffdf82;font-size:29px;margin:14px 0}
+p{line-height:1.65;font-size:17px}
+input{width:min(90%,300px);padding:12px;border:1px solid #e7c66d;border-radius:22px;
+text-align:center;font-size:16px;margin:10px}
+button{background:linear-gradient(45deg,#d4a83d,#fff0a5);color:#163a27;border:0;
+border-radius:25px;padding:12px 20px;font-weight:bold;cursor:pointer;margin:6px}
+button:hover{transform:scale(1.05)}
+.snow{position:fixed;top:-25px;color:#fff;pointer-events:none;z-index:1;
+animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.footer{font-size:14px;color:#f4d88b}
+</style>
+</head>
+<body>
+<main class="card">
+  <div style="color:#ffe28c;font-size:22px">✦ ❄ ✦ ❄ ✦</div>
+  <h1>Merry Christmas!</h1>
+  <div class="tree">🎄</div>
+  <div class="name" id="person">Dear Friend ❤️</div>
+  <p>May your Christmas be filled with love, laughter, happiness and magical moments.<br>
+  Wishing you a wonderful holiday season! 🎁</p>
+  <div style="font-size:22px">✨ 🎅 🎁 ✨</div>
+  <p>Change the name:</p>
+  <input id="nameInput" placeholder="Enter a name" maxlength="40">
+  <br>
+  <button onclick="changeName()">Update Name ❤️</button>
+  <button onclick="playBells()">🔔 Christmas Bells</button>
+  <p class="footer">Made with ❤️ & Christmas Magic</p>
+</main>
+<script>
+function changeName(){
+  const value=document.getElementById('nameInput').value.trim();
+  if(value) document.getElementById('person').textContent='Dear '+value+' ❤️';
+}
+function playBells(){
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return;
+  const ctx=new Ctx();
+  [523,659,784,659,587,698,784].forEach((freq,i)=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+i*.32;
+    osc.frequency.value=freq;osc.type='sine';osc.connect(gain);gain.connect(ctx.destination);
+    gain.gain.setValueAtTime(.12,t);gain.gain.exponentialRampToValueAtTime(.001,t+.28);
+    osc.start(t);osc.stop(t+.29);
+  });
+}
+for(let i=0;i<65;i++){
+  const flake=document.createElement('div');flake.className='snow';flake.textContent='❄';
+  flake.style.left=Math.random()*100+'vw';flake.style.fontSize=(10+Math.random()*16)+'px';
+  flake.style.animationDuration=(4+Math.random()*7)+'s';
+  flake.style.animationDelay=(Math.random()*7)+'s';document.body.appendChild(flake);
+}
+</script>
+</body>
+</html>
